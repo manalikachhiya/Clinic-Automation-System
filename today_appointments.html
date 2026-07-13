@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Appointments{% endblock %}
+{% block heading %}Appointments{% endblock %}
+{% block subheading %}Filter daily OPD appointments and update queue status{% endblock %}
+{% block content %}
+<div class="panel mb-3"><form class="row g-2"><div class="col-md-5"><input type="date" name="date" value="{{ selected_date }}" class="form-control"></div><div class="col-md-5"><select name="status" class="form-select"><option value="">All Status</option><option {% if status == "Pending" %}selected{% endif %}>Pending</option><option {% if status == "Completed" %}selected{% endif %}>Completed</option><option {% if status == "Cancelled" %}selected{% endif %}>Cancelled</option></select></div><div class="col-md-2"><button class="btn btn-primary w-100">Filter</button></div></form></div>
+<div class="panel"><div class="table-responsive"><table class="table align-middle">
+<thead><tr><th>Time</th><th>Patient</th><th>Mobile</th><th>Disease</th><th>Status</th><th>Actions</th></tr></thead>
+<tbody>{% for a in appointments %}<tr><td>{{ a.AppointmentTime }}</td><td>{{ a.Name }}<br><span class="muted">{{ a.PatientID }}</span></td><td>{{ a.Mobile }}</td><td>{{ a.Disease }}</td><td><span class="badge status-{{ a.Status }}">{{ a.Status }}</span></td><td class="d-flex gap-2"><a class="btn btn-sm btn-success" href="/complete-patient/{{ a.AppointmentID }}/">Complete</a><a class="btn btn-sm btn-outline-danger" href="/cancel-appointment/{{ a.AppointmentID }}/">Cancel</a></td></tr>{% empty %}<tr><td colspan="6" class="text-center muted">No appointments found.</td></tr>{% endfor %}</tbody>
+</table></div></div>
+{% endblock %}

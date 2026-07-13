@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Waiting Patients{% endblock %}
+{% block heading %}Waiting Patients{% endblock %}
+{% block subheading %}Pending patients for today's OPD{% endblock %}
+{% block content %}
+<div class="panel"><div class="table-responsive"><table class="table align-middle"><thead><tr><th>Time</th><th>Patient</th><th>Mobile</th><th>Disease</th><th></th></tr></thead><tbody>
+{% for p in patients %}<tr><td>{{ p.Time }}</td><td>{{ p.Name }}<br><span class="muted">{{ p.PatientID }}</span></td><td>{{ p.Mobile }}</td><td>{{ p.Disease }}</td><td><a class="btn btn-sm btn-success" href="/complete-patient/{{ p.AppointmentID }}/">Complete</a></td></tr>{% empty %}<tr><td colspan="5" class="text-center muted">No waiting patients.</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}

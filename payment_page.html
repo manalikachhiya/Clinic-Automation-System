@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Payments{% endblock %}
+{% block heading %}Payments{% endblock %}
+{% block subheading %}Search billing records and download invoice PDFs{% endblock %}
+{% block content %}
+<div class="panel mb-3"><form class="row g-2"><div class="col-md-10"><input class="form-control" name="q" value="{{ query }}" placeholder="Search by patient, payment ID or name"></div><div class="col-md-2"><button class="btn btn-primary w-100">Search</button></div></form></div>
+<div class="panel"><div class="table-responsive"><table class="table align-middle"><thead><tr><th>Payment ID</th><th>Patient</th><th>Amount</th><th>Date</th><th>Mode</th><th></th></tr></thead><tbody>
+{% for p in payments %}<tr><td>{{ p.PaymentID }}</td><td>{{ p.Name }}<br><span class="muted">{{ p.PatientID }}</span></td><td>Rs.{{ p.Amount }}</td><td>{{ p.PaymentDate }}</td><td>{{ p.PaymentMode }}</td><td><a class="btn btn-sm btn-outline-primary" href="/invoice/{{ p.PaymentID }}/">Invoice</a></td></tr>{% empty %}<tr><td colspan="6" class="text-center muted">No payments found.</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}

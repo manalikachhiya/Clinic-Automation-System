@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Book Appointment{% endblock %}
+{% block heading %}Book Appointment{% endblock %}
+{% block subheading %}Auto billing: Rs.800 first visit, Rs.500 follow-up{% endblock %}
+{% block content %}
+<div class="panel">
+<form method="POST" class="row g-3">{% csrf_token %}
+<div class="col-md-6"><input name="appointmentid" class="form-control" value="{{ suggested_id }}" placeholder="Appointment ID" required></div>
+<div class="col-md-6"><input name="patientid" class="form-control" placeholder="Patient ID" required></div>
+<div class="col-md-4"><input name="appointmentdate" type="date" class="form-control" required></div>
+<div class="col-md-4"><input name="appointmenttime" type="time" class="form-control" required></div>
+<div class="col-md-4"><select name="status" class="form-select"><option>Pending</option><option>Completed</option></select></div>
+<div class="col-md-6"><select name="paymentmode" class="form-select"><option>Cash</option><option>UPI</option><option>Card</option><option>Insurance</option></select></div>
+<div class="col-md-6"><input name="disease" class="form-control" placeholder="Disease / problem"></div>
+<div class="col-md-6"><button class="btn btn-success w-100">Save Appointment</button></div>
+<div class="col-md-6"><a class="btn btn-outline-secondary w-100" href="/reception/">Back</a></div>
+</form>
+</div>
+{% endblock %}

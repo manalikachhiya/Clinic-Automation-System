@@ -1,0 +1,256 @@
+{% extends "base.html" %}
+{% block title %}Doctor Payments{% endblock %}
+{% block heading %}Doctor Payments{% endblock %}
+{% block subheading %}Revenue Overview & Payment History{% endblock %}
+
+{% block content %}
+
+<style>
+
+body{
+    background:#f5f7fb;
+}
+
+/* Summary Cards */
+
+.payment-card{
+    border-radius:18px;
+    padding:25px;
+    color:#fff;
+    box-shadow:0 12px 25px rgba(0,0,0,.10);
+    transition:.3s;
+}
+
+.payment-card:hover{
+    transform:translateY(-6px);
+}
+
+.payment-card h2{
+    font-size:32px;
+    font-weight:bold;
+    margin-top:10px;
+}
+
+.payment-card small{
+    opacity:.9;
+    font-size:15px;
+}
+
+.blue{
+    background:linear-gradient(135deg,#2563eb,#1d4ed8);
+}
+
+.green{
+    background:linear-gradient(135deg,#16a34a,#15803d);
+}
+
+.orange{
+    background:linear-gradient(135deg,#f59e0b,#d97706);
+}
+
+/* Main Card */
+
+.payment-panel{
+    background:#fff;
+    border-radius:18px;
+    padding:25px;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+
+/* Table */
+
+.table thead{
+    background:#2563eb;
+    color:white;
+}
+
+.table thead th{
+    border:none;
+}
+
+.table tbody tr:hover{
+    background:#f3f8ff;
+}
+
+/* Amount */
+
+.amount{
+    color:#16a34a;
+    font-weight:700;
+}
+
+/* Badge */
+
+.mode{
+    background:#e0ecff;
+    color:#2563eb;
+    padding:6px 12px;
+    border-radius:30px;
+    font-size:13px;
+}
+
+/* Button */
+
+.btn-invoice{
+    border-radius:8px;
+    padding:6px 14px;
+}
+
+</style>
+
+
+<div class="row g-4 mb-4">
+
+    <div class="col-md-4">
+
+        <div class="payment-card blue">
+
+            <small>💰 Today's Revenue</small>
+
+            <h2>₹{{ today_payment }}</h2>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="payment-card green">
+
+            <small>✅ Paid Records</small>
+
+            <h2>{{ total_paid }}</h2>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="payment-card orange">
+
+            <small>📄 Total Transactions</small>
+
+            <h2>{{ total_records }}</h2>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="payment-panel">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h4 class="mb-0">
+            💳 Payment History
+        </h4>
+
+        <span class="text-muted">
+            Total Records : {{ total_records }}
+        </span>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table table-hover align-middle">
+
+            <thead>
+
+            <tr>
+
+                <th>Patient</th>
+                <th>Amount</th>
+                <th>Payment Mode</th>
+                <th>Date</th>
+                <th>Invoice</th>
+
+            </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for p in payments %}
+
+            <tr>
+
+                <td>
+
+                    <strong>{{ p.Name }}</strong>
+
+                    <br>
+
+                    <small class="text-muted">
+
+                        {{ p.PatientID }}
+
+                    </small>
+
+                </td>
+
+                <td>
+
+                    <span class="amount">
+
+                        ₹{{ p.Amount }}
+
+                    </span>
+
+                </td>
+
+                <td>
+
+                    <span class="mode">
+
+                        {{ p.PaymentMode }}
+
+                    </span>
+
+                </td>
+
+                <td>
+
+                    {{ p.PaymentDate }}
+
+                </td>
+
+                <td>
+
+                    <a href="/invoice/{{ p.PaymentID }}/"
+                       class="btn btn-outline-primary btn-sm btn-invoice">
+
+                        📄 Invoice
+
+                    </a>
+
+                </td>
+
+            </tr>
+
+            {% empty %}
+
+            <tr>
+
+                <td colspan="5" class="text-center text-muted py-5">
+
+                    No Payment Records Found
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

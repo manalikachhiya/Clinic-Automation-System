@@ -1,0 +1,284 @@
+{% extends "base.html" %}
+{% block title %}Doctor Dashboard{% endblock %}
+{% block heading %}Doctor Dashboard{% endblock %}
+{% block subheading %}Live view of today's queue, revenue and patient load{% endblock %}
+
+{% block content %}
+
+<style>
+
+body{
+    background:#f4f7fc;
+}
+
+/* Dashboard Cards */
+
+.metric-card{
+    background:linear-gradient(135deg,#4e73df,#224abe);
+    color:white;
+    border-radius:15px;
+    padding:22px;
+    box-shadow:0 10px 20px rgba(0,0,0,.12);
+    transition:.3s;
+}
+
+.metric-card:hover{
+    transform:translateY(-5px);
+}
+
+.metric-card h2{
+    font-size:32px;
+    font-weight:bold;
+    margin-top:10px;
+}
+
+.metric-card span{
+    font-size:15px;
+    opacity:.9;
+}
+
+.card-green{
+    background:linear-gradient(135deg,#1cc88a,#13855c);
+}
+
+.card-orange{
+    background:linear-gradient(135deg,#f6c23e,#dda20a);
+}
+
+.card-red{
+    background:linear-gradient(135deg,#e74a3b,#be2617);
+}
+
+/* Panels */
+
+.dashboard-panel{
+    background:white;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+    padding:25px;
+}
+
+.table thead{
+    background:#4e73df;
+    color:white;
+}
+
+.table tbody tr:hover{
+    background:#f8f9ff;
+}
+
+/* Status */
+
+.status-Waiting{
+    background:#ffc107;
+    color:black;
+}
+
+.status-Completed{
+    background:#198754;
+}
+
+.status-Cancelled{
+    background:#dc3545;
+}
+
+/* Monthly Income */
+
+.income-box{
+    background:linear-gradient(135deg,#36b9cc,#258391);
+    color:white;
+    text-align:center;
+}
+
+.income-box h2{
+    font-size:36px;
+    margin-top:10px;
+}
+
+/* Disease List */
+
+.case-item{
+    padding:12px;
+    border-bottom:1px solid #eee;
+}
+
+.case-item:last-child{
+    border:none;
+}
+
+</style>
+
+<div class="row g-4 mb-4">
+
+    <div class="col-md-3">
+        <div class="metric-card">
+            <span>👨‍⚕️ Today's Patients</span>
+            <h2>{{ today_patients }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="metric-card card-orange">
+            <span>⏳ Waiting</span>
+            <h2>{{ waiting }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="metric-card card-green">
+            <span>✅ Completed</span>
+            <h2>{{ completed }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="metric-card card-red">
+            <span>💰 Today's Income</span>
+            <h2>₹{{ income }}</h2>
+        </div>
+    </div>
+
+</div>
+
+
+<div class="row g-4">
+
+    <div class="col-lg-8">
+
+        <div class="dashboard-panel">
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+
+                <h4>Today's Waiting Patients</h4>
+
+                <a href="/doctor-today-patients/" class="btn btn-primary">
+                    View Queue
+                </a>
+
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead>
+
+                    <tr>
+
+                        <th>Time</th>
+                        <th>Patient</th>
+                        <th>Disease</th>
+                        <th>Status</th>
+                        <th>Action</th>
+
+                    </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                    {% for p in next_patients %}
+
+                    <tr>
+
+                        <td>{{ p.Time }}</td>
+
+                        <td>
+
+                            <strong>{{ p.Name }}</strong>
+
+                            <br>
+
+                            <small class="text-muted">{{ p.PatientID }}</small>
+
+                        </td>
+
+                        <td>{{ p.Disease }}</td>
+
+                        <td>
+
+                            <span class="badge status-{{ p.Status }}">
+                                {{ p.Status }}
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            <a href="/complete-patient/{{ p.AppointmentID }}/"
+                               class="btn btn-success btn-sm">
+
+                                Complete
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td colspan="5" class="text-center text-muted">
+
+                            No Waiting Patients
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-lg-4">
+
+        <div class="dashboard-panel income-box mb-4">
+
+            <h5>Monthly Income</h5>
+
+            <h2>₹{{ monthly_income }}</h2>
+
+        </div>
+
+        <div class="dashboard-panel">
+
+            <h4 class="mb-3">Top Diseases</h4>
+
+            {% for d in top_diseases %}
+
+            <div class="case-item d-flex justify-content-between">
+
+                <span>{{ d.Disease|default:"General" }}</span>
+
+                <strong>{{ d.total }}</strong>
+
+            </div>
+
+            {% empty %}
+
+            <p class="text-muted">
+
+                No disease records available.
+
+            </p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

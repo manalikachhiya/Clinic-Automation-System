@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Patient Directory{% endblock %}
+{% block heading %}Patient Directory{% endblock %}
+{% block subheading %}Search, export and open complete patient records{% endblock %}
+{% block content %}
+<div class="panel mb-3">
+<form class="row g-2">
+<div class="col-md-10"><input class="form-control" name="q" value="{{ query }}" placeholder="Search by patient ID, name or mobile"></div>
+<div class="col-md-2"><button class="btn btn-primary w-100">Search</button></div>
+</form>
+</div>
+<div class="panel">
+<div class="d-flex justify-content-between align-items-center mb-3"><h5 class="mb-0">Patients</h5><a class="btn btn-sm btn-outline-secondary" href="/patients/export/">Export CSV</a></div>
+<div class="table-responsive"><table class="table align-middle">
+<thead><tr><th>ID</th><th>Name</th><th>Mobile</th><th>Age</th><th>Blood</th><th>Address</th><th></th></tr></thead>
+<tbody>{% for p in patients %}<tr><td>{{ p.PatientID }}</td><td>{{ p.Name }}</td><td>{{ p.Mobile }}</td><td>{{ p.Age|default:"-" }}</td><td>{{ p.BloodGroup|default:"-" }}</td><td>{{ p.Address|default:"-" }}</td><td><a class="btn btn-sm btn-primary" href="/doctor-patients/?patientid={{ p.PatientID }}">View</a></td></tr>{% empty %}<tr><td colspan="7" class="text-center muted">No patients found.</td></tr>{% endfor %}</tbody>
+</table></div>
+</div>
+{% endblock %}

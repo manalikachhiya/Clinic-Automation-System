@@ -1,0 +1,268 @@
+{% extends "base.html" %}
+{% block title %}Reception Dashboard{% endblock %}
+{% block heading %}Reception Dashboard{% endblock %}
+{% block subheading %}Front Desk Workspace for Registration, Appointments & Billing{% endblock %}
+
+{% block content %}
+
+<style>
+
+body{
+    background:#f4f7fc;
+}
+
+/* Dashboard Cards */
+
+.metric-card{
+    color:#fff;
+    border-radius:15px;
+    padding:22px;
+    box-shadow:0 10px 20px rgba(0,0,0,.12);
+    transition:.3s;
+}
+
+.metric-card:hover{
+    transform:translateY(-5px);
+}
+
+.metric-card span{
+    font-size:15px;
+}
+
+.metric-card h2{
+    font-size:32px;
+    margin-top:10px;
+    font-weight:bold;
+}
+
+.card-blue{
+    background:linear-gradient(135deg,#4e73df,#224abe);
+}
+
+.card-green{
+    background:linear-gradient(135deg,#1cc88a,#13855c);
+}
+
+.card-orange{
+    background:linear-gradient(135deg,#f6c23e,#dda20a);
+}
+
+.card-red{
+    background:linear-gradient(135deg,#e74a3b,#be2617);
+}
+
+/* Panels */
+
+.dashboard-panel{
+    background:#fff;
+    border-radius:15px;
+    padding:25px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+/* Buttons */
+
+.action-btn{
+    border-radius:10px;
+    padding:10px 18px;
+    font-weight:600;
+}
+
+/* Income Card */
+
+.income-card{
+    background:linear-gradient(135deg,#36b9cc,#258391);
+    color:white;
+    text-align:center;
+}
+
+.income-card h2{
+    font-size:34px;
+    margin-top:10px;
+}
+
+/* Table */
+
+.table thead{
+    background:#4e73df;
+    color:white;
+}
+
+.table tbody tr:hover{
+    background:#f8f9ff;
+}
+
+</style>
+
+<div class="row g-4 mb-4">
+
+    <div class="col-md-3">
+        <div class="metric-card card-blue">
+            <span>🆕 New Cases Today</span>
+            <h2>{{ new_cases }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="metric-card card-green">
+            <span>👨‍⚕️ Old Cases</span>
+            <h2>{{ old_cases }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="metric-card card-orange">
+            <span>📅 Today's Appointments</span>
+            <h2>{{ today_appointments }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="metric-card card-red">
+            <span>💰 Today's Payment</span>
+            <h2>₹{{ today_payment }}</h2>
+        </div>
+    </div>
+
+</div>
+
+<div class="row g-4">
+
+    <div class="col-lg-7">
+
+        <div class="dashboard-panel">
+
+            <h4 class="mb-4">Quick Actions</h4>
+
+            <div class="d-flex flex-wrap gap-3">
+
+                <a href="/new-case/" class="btn btn-primary action-btn">
+                    ➕ Add Patient
+                </a>
+
+                <a href="/book-appointment/" class="btn btn-success action-btn">
+                    📅 Book Appointment
+                </a>
+
+                <a href="/patients/" class="btn btn-outline-primary action-btn">
+                    🔍 Search Patients
+                </a>
+
+                <a href="/patients/export/" class="btn btn-outline-secondary action-btn">
+                    ⬇ Export CSV
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-5">
+
+        <div class="dashboard-panel income-card">
+
+            <h5>Last 7 Days Income</h5>
+
+            <h2>₹{{ week_income }}</h2>
+
+            <hr>
+
+            <h6>Pending Queue Today</h6>
+
+            <h3>{{ pending }}</h3>
+
+        </div>
+
+    </div>
+
+    <div class="col-12">
+
+        <div class="dashboard-panel">
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+
+                <h4>Recent Patients</h4>
+
+                <span class="text-muted">
+                    Total: {{ recent_patients|length }}
+                </span>
+
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead>
+
+                    <tr>
+
+                        <th>Patient ID</th>
+                        <th>Name</th>
+                        <th>Mobile</th>
+                        <th>Blood Group</th>
+                        <th>Action</th>
+
+                    </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                    {% for p in recent_patients %}
+
+                    <tr>
+
+                        <td>{{ p.PatientID }}</td>
+
+                        <td>
+
+                            <strong>{{ p.Name }}</strong>
+
+                        </td>
+
+                        <td>{{ p.Mobile }}</td>
+
+                        <td>{{ p.BloodGroup|default:"-" }}</td>
+
+                        <td>
+
+                            <a href="/doctor-patients/?patientid={{ p.PatientID }}"
+                               class="btn btn-outline-primary btn-sm">
+
+                                Open
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td colspan="5" class="text-center text-muted">
+
+                            No Patients Found
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

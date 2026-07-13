@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+{% block heading %}Reports{% endblock %}
+{% block subheading %}Income analytics and disease-wise business insights{% endblock %}
+{% block content %}
+<div class="row g-3 mb-4">
+<div class="col-md-4"><div class="metric"><span>Total Income</span><strong>Rs.{{ total_income }}</strong></div></div>
+<div class="col-md-8"><div class="panel"><div class="btn-group"><a class="btn btn-outline-primary {% if mode == 'weekly' %}active{% endif %}" href="/report/?mode=weekly">Weekly</a><a class="btn btn-outline-primary {% if mode == 'monthly' %}active{% endif %}" href="/report/?mode=monthly">Monthly</a><a class="btn btn-outline-primary {% if mode == 'yearly' %}active{% endif %}" href="/report/?mode=yearly">Yearly</a></div></div></div>
+</div>
+<div class="row g-3">
+<div class="col-lg-8"><div class="panel"><h5>Income Trend</h5><canvas id="incomeChart" height="120"></canvas></div></div>
+<div class="col-lg-4"><div class="panel"><h5>Disease Profit Estimate</h5>{% for disease, profit in data %}<div class="d-flex justify-content-between border-bottom py-2"><span>{{ disease }}</span><strong>Rs.{{ profit }}</strong></div>{% empty %}<p class="muted">No disease data yet.</p>{% endfor %}</div></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+new Chart(document.getElementById('incomeChart'), {
+  type: 'bar',
+  data: { labels: {{ labels|safe }}, datasets: [{ label: 'Income', data: {{ income|safe }}, backgroundColor: '#1d4ed8', borderRadius: 6 }] },
+  options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+});
+</script>
+{% endblock %}

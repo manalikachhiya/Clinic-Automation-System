@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Today Patients{% endblock %}
+{% block heading %}Today Patients{% endblock %}
+{% block subheading %}Doctor queue with one-click completion{% endblock %}
+{% block content %}
+<div class="panel"><div class="table-responsive"><table class="table align-middle"><thead><tr><th>Time</th><th>Patient</th><th>Age</th><th>Disease</th><th>Status</th><th></th></tr></thead><tbody>
+{% for p in patients %}<tr><td>{{ p.Time }}</td><td>{{ p.Name }}<br><span class="muted">{{ p.PatientID }}</span></td><td>{{ p.Age }}</td><td>{{ p.Disease }}</td><td><span class="badge status-{{ p.Status }}">{{ p.Status }}</span></td><td><a class="btn btn-sm btn-success" href="/complete-patient/{{ p.AppointmentID }}/">Complete</a></td></tr>{% empty %}<tr><td colspan="6" class="text-center muted">No patients today.</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}

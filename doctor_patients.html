@@ -1,0 +1,301 @@
+{% extends "base.html" %}
+{% block title %}Prescriptions{% endblock %}
+{% block heading %}Prescriptions{% endblock %}
+{% block subheading %}Search Patient History, Save Prescription & Download Report{% endblock %}
+
+{% block content %}
+
+<style>
+
+body{
+    background:#f4f7fc;
+}
+
+/* Panels */
+
+.dashboard-panel{
+    background:#fff;
+    border-radius:15px;
+    padding:25px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+    margin-bottom:20px;
+}
+
+/* Patient Card */
+
+.patient-card{
+    background:linear-gradient(135deg,#4e73df,#224abe);
+    color:#fff;
+}
+
+.patient-card h3{
+    font-weight:bold;
+}
+
+.patient-card p{
+    margin-bottom:8px;
+}
+
+/* Form */
+
+.form-control{
+    border-radius:10px;
+    border:1px solid #ddd;
+}
+
+.form-control:focus{
+    border-color:#4e73df;
+    box-shadow:0 0 8px rgba(78,115,223,.25);
+}
+
+/* Buttons */
+
+.btn{
+    border-radius:10px;
+    font-weight:600;
+}
+
+/* Table */
+
+.table thead{
+    background:#4e73df;
+    color:#fff;
+}
+
+.table tbody tr:hover{
+    background:#f8f9ff;
+}
+
+</style>
+
+<!-- Search -->
+
+<div class="dashboard-panel">
+
+    <form method="POST" class="row g-3">
+
+        {% csrf_token %}
+
+        <div class="col-md-10">
+
+            <input
+                type="text"
+                name="patientid"
+                class="form-control"
+                placeholder="Enter Patient ID"
+                value="{{ patient.PatientID }}"
+                required>
+
+        </div>
+
+        <div class="col-md-2">
+
+            <button class="btn btn-primary w-100" name="search">
+
+                🔍 Search
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% if patient %}
+
+<div class="row g-4">
+
+    <!-- Patient Information -->
+
+    <div class="col-lg-4">
+
+        <div class="dashboard-panel patient-card">
+
+            <h3>{{ patient.Name }}</h3>
+
+            <hr>
+
+            <p><strong>Patient ID:</strong> {{ patient.PatientID }}</p>
+
+            <p><strong>Mobile:</strong> {{ patient.Mobile }}</p>
+
+            <p><strong>Age:</strong> {{ patient.Age|default:"-" }}</p>
+
+            <p><strong>Gender:</strong> {{ patient.Gender|default:"-" }}</p>
+
+            <p><strong>Blood Group:</strong> {{ patient.BloodGroup|default:"-" }}</p>
+
+            <a href="/download-report/{{ patient.PatientID }}/"
+               class="btn btn-light w-100 mt-3">
+
+                📄 Download Report
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- Prescription Form -->
+
+    <div class="col-lg-8">
+
+        <div class="dashboard-panel">
+
+            <h4 class="mb-4">
+
+                💊 New Prescription
+
+            </h4>
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <input
+                    type="hidden"
+                    name="patientid"
+                    value="{{ patient.PatientID }}">
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+
+                        Diagnosis
+
+                    </label>
+
+                    <input
+                        type="text"
+                        class="form-control"
+                        name="disease"
+                        placeholder="Enter Diagnosis"
+                        required>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+
+                        Prescription
+
+                    </label>
+
+                    <textarea
+                        class="form-control"
+                        rows="5"
+                        name="prescription"
+                        placeholder="Medicines & Dosage"
+                        required></textarea>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+
+                        Doctor Advice
+
+                    </label>
+
+                    <textarea
+                        class="form-control"
+                        rows="3"
+                        name="notes"
+                        placeholder="Advice / Notes"></textarea>
+
+                </div>
+
+                <button
+                    class="btn btn-success w-100"
+                    name="save">
+
+                    💾 Save Prescription
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- History -->
+
+    <div class="col-12">
+
+        <div class="dashboard-panel">
+
+            <h4 class="mb-4">
+
+                📋 Prescription History
+
+            </h4>
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead>
+
+                    <tr>
+
+                        <th>Date</th>
+
+                        <th>Disease</th>
+
+                        <th>Prescription</th>
+
+                        <th>Notes</th>
+
+                    </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                    {% for h in history %}
+
+                    <tr>
+
+                        <td>{{ h.VisitDate }}</td>
+
+                        <td>{{ h.Disease }}</td>
+
+                        <td>{{ h.Prescription }}</td>
+
+                        <td>{{ h.Notes }}</td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td colspan="4" class="text-center text-muted">
+
+                            No Prescription History Found
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endif %}
+
+{% endblock %}
